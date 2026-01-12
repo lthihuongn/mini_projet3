@@ -13,7 +13,7 @@ picture new_pic(int width, int height) {
 }
 
 void save_pic(picture* pic, const char* filename) {
-    FILE *f = fopen(f, "wb"); //ouverture en mode binaire
+    FILE *f = fopen(filename, "wb"); //ouverture en mode binaire
         if (!f) {
             perror("Erreur ouverture fichier");
             return;
@@ -34,5 +34,5 @@ void set_pixel(picture* pic, int x, int y, color c) {
     if (x >= 0 && x < pic->width && y >= 0 && y < pic->height) {
         pic->pixels[y][x] = c;
     }
-    
+
 }
