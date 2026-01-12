@@ -19,5 +19,8 @@ int main(int argc, char const *argv[]){
     }
     save_pic(&pic, "test.ppm");
 
+    printf("Image 'test.ppm' created .\n");
+
+
     return 0;
 }
