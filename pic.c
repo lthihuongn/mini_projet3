@@ -22,8 +22,10 @@ void save_pic(picture* pic, const char* filename) {
         //en-tete PPM
         fprintf(f, "P6\n%d %d\n255\n", pic->width, pic->height);
 
-        //pixels en binaire
-        fwrite(pic->pixels, sizeof(color), pic->width * pic->height, f);
+        //pixels en binaire - ligne par ligne
+        for (int i = 0; i < pic->height; i++) {
+            fwrite(pic->pixels[i], sizeof(color), pic->width, f);
+        }
 
         fclose(f);
 
